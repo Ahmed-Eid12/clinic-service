@@ -1,0 +1,53 @@
+spring:
+  jackson:
+    time-zone: Asia/Riyadh
+
+  application:
+    name: clinic
+
+  datasource:
+    url: ${DATASOURCE_URL:jdbc:sqlserver://localhost:1433;databaseName=clinic;encrypt=true;trustServerCertificate=true}
+    username: ${DATASOURCE_USERNAME:sa}
+    password: ${DATASOURCE_PASSWORD:ahmedZidan12}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+    show-sql: true
+
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 5500
+
+jwt:
+  secret: 123456789012345678901234567890123456789012345678901234567890
+  expiration: 1800000 # 30 MIN
+  refresh-expiration: 604800000 # 7 DAYS
+
+springdoc:
+  api-docs:
+    enabled: true
+
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+    display-request-duration: true
+    doc-expansion: none
+
+  default-produces-media-type: application/json
+
+logging:
+  file:
+    name: logs/clinic/clinic-service.log
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 10
+      total-size-cap: 100MB
+      clean-history-on-start: true
